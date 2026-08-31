@@ -85,7 +85,7 @@ gitleaks detect --source . --config .gitleaks.toml   # if installed
 Until a marketplace is ready, document:
 
 ```bash
-git clone --depth 1 https://github.com/cwijayasundara/claude_harness_eng_v5.git
+git clone --depth 1 https://github.com/lavish-enbraun/claude_harness_eng_v5.git
 npm --prefix claude_harness_eng_v5 ci
 npm --prefix claude_harness_eng_v5 run package:core
 claude --plugin-dir "$PWD/claude_harness_eng_v5/dist/skus/harness-core"

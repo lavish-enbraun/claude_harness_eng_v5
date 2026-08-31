@@ -24,11 +24,18 @@ Current version: `3.0.0`
 This repo ships a **local marketplace** (`.claude-plugin/marketplace.json`), so you can install the harness as a persistent Claude Code plugin — it stays loaded across sessions with no `--plugin-dir` flag to retype:
 
 ```bash
-git clone https://github.com/cwijayasundara/claude_harness_eng_v6.git ~/claude_harness_eng_v6
+git clone https://github.com/lavish-enbraun/claude_harness_eng_v5.git ~/claude_harness_eng_v5
 
 # Register the local marketplace (points at your clone), then install the plugin
-claude plugin marketplace add ~/claude_harness_eng_v6
-claude plugin install claude_harness_eng_v6@claude-harness-local
+claude plugin marketplace add ~/claude_harness_eng_v5
+claude plugin install claude_harness_eng_v5@claude-harness-local
+```
+
+To pull updates from the upstream project:
+
+```bash
+git remote add upstream https://github.com/cwijayasundara/claude_harness_eng_v5.git  # once
+git fetch upstream && git merge upstream/main
 ```
 
 `claude plugin install` defaults to `--scope user` (available in every project). Use `--scope project` to write it into a specific project's `.claude/settings.json` (shared with everyone who clones that project), or `--scope local` for a gitignored per-project install. After pulling new commits, refresh with `claude plugin marketplace update claude-harness-local`.
@@ -39,7 +46,7 @@ Then inside Claude Code:
 /scaffold
 ```
 
-If your Claude Code UI shows a namespaced command, use `/claude_harness_eng_v6:scaffold`.
+If your Claude Code UI shows a namespaced command, use `/claude_harness_eng_v5:scaffold`.
 
 Installing gives you every harness *command*; `/scaffold` still installs the lean `core` surface into your project by default (`/scaffold --full` for the full set). The deterministic gate hooks wire up when `/scaffold` copies `.claude/` into a target project.
 
@@ -48,7 +55,7 @@ Installing gives you every harness *command*; `/scaffold` still installs the lea
 To try it without installing, point `--plugin-dir` at the checked-in `.claude/` directory — the plugin root that holds `.claude-plugin/plugin.json`. Per the [plugins reference](https://code.claude.com/docs/en/plugins-reference#plugin-caching-and-file-resolution), this loads the plugin for the current session only:
 
 ```bash
-claude --plugin-dir ~/claude_harness_eng_v6/.claude
+claude --plugin-dir ~/claude_harness_eng_v5/.claude
 ```
 
 #### Optional: start in auto mode
@@ -81,7 +88,7 @@ cd ~/my-project
 # Point at the packaged SKU root itself — NOT a .claude/ subfolder.
 # package:skus flattens .claude/* up to the package root (plugin.json lives at
 # harness-core/.claude-plugin/), so do NOT append /.claude here.
-claude --plugin-dir /path/to/claude_harness_eng_v6/dist/skus/harness-core
+claude --plugin-dir /path/to/claude_harness_eng_v5/dist/skus/harness-core
 ```
 
 | SKU | Load (`--plugin-dir`) | Use when |
@@ -176,9 +183,9 @@ Or from a shell — refresh hooks/scripts/git-hooks/agents without wiping `proje
 
 ```bash
 # dry-run (default)
-node /path/to/claude_harness_eng_v6/.claude/scripts/scaffold-upgrade.js --target ~/my-project
+node /path/to/claude_harness_eng_v5/.claude/scripts/scaffold-upgrade.js --target ~/my-project
 # apply
-node /path/to/claude_harness_eng_v6/.claude/scripts/scaffold-upgrade.js --target ~/my-project --apply
+node /path/to/claude_harness_eng_v5/.claude/scripts/scaffold-upgrade.js --target ~/my-project --apply
 # also refresh skills (larger prompt surface change)
 node …/scaffold-upgrade.js --target ~/my-project --apply --include-skills
 ```
