@@ -8,7 +8,7 @@ Copied into target projects by `/scaffold`.
 
 Current scaffold version: `2.0.0`.
 
-Canonical repository: `https://github.com/cwijayasundara/claude_harness_eng_v5.git`.
+Canonical repository: `https://github.com/lavish-enbraun/claude_harness_eng_v5.git` (fork of `https://github.com/cwijayasundara/claude_harness_eng_v5.git`).
 
 Based on:
 - [Anthropic: Harness Design for Long-Running Apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
